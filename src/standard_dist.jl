@@ -55,7 +55,7 @@ end
 end
 
 
-(::Type{D}, d::StandardDist{D,0}) where {D<:Distribution{Univariate,Continuous}} = nonstddist(d)
+(::Type{D})(d::StandardDist{D,0}) where {D<:Distribution{Univariate,Continuous}} = nonstddist(d)
 
 # TODO: Replace `fill` by `FillArrays.Fill` once Distributions fully supports this:
 (::Type{Distributions.Product})(d::StandardDist{D,1}) where D = Distributions.Product(fill(StandardDist{D}(), length(d)))
